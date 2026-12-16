@@ -1,10 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using SquareEarth.Application.Services;
 
 namespace SquareEarth.Controllers
 {
     [ApiController]
     [Route("api/squares/")]
-    public class SquareController : ControllerBase
+    public class SquareController(ISquareServices _squareServices) : ControllerBase
     {
         [HttpGet("get-from-list/{listId:guid}")]
         public async Task<IActionResult> GetFromList(Guid listId)

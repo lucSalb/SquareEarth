@@ -22,7 +22,8 @@
       "launchUrl": "{Scheme}://{ServiceHost}:{ServicePort}/swagger",
       "environmentVariables": {
         "ASPNETCORE_HTTPS_PORTS": "8081",
-        "ASPNETCORE_HTTP_PORTS": "8080"
+        "ASPNETCORE_HTTP_PORTS": "8080",
+        "ConnectionStrings__CONN_STRING": "Data Source=/app/Database/SquareEarthDB.db"
       },
       "publishAllPorts": true,
       "useSSL": true

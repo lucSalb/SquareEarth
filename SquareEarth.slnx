@@ -4,5 +4,6 @@
   </Folder>
   <Project Path="SquareEarth.Application/SquareEarth.Application.csproj" />
   <Project Path="SquareEarth.Infrastructure/SquareEarth.Infrastructure.csproj" />
+  <Project Path="SquareEarth.Tests/SquareEarth.Tests.csproj" Id="4e45ff51-15e9-4a0a-b1f4-5777b6fc3dc8" />
   <Project Path="SquareEarth/SquareEarth.csproj" />
 </Solution>
