@@ -1,4 +1,7 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="Requirements.txt" />
+  </Folder>
   <Project Path="SquareEarth.Application/SquareEarth.Application.csproj" />
   <Project Path="SquareEarth.Infrastructure/SquareEarth.Infrastructure.csproj" />
   <Project Path="SquareEarth/SquareEarth.csproj" />
