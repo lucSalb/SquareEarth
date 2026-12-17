@@ -2,6 +2,7 @@
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using SquareEarth.Application.Abstractions;
+using SquareEarth.Application.Services;
 using SquareEarth.Infrastructure.Implementations;
 using System;
 using System.Collections.Generic;
@@ -18,6 +19,7 @@ namespace SquareEarth.Infrastructure
 
             service.AddScoped<IListOfPointsRepository, ListOfPointsRepository>();
             service.AddScoped<IPointsRepository, PointsRepository>();
+            service.AddScoped<ICoordinatesServices, CoordinateServices>();
             service.AddDbContext<DatabaseContext>(options => options.UseSqlite(connString));
             return service;
         }

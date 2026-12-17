@@ -15,7 +15,7 @@ partial class DatabaseContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261216224909_init";
+    public override string LastMigrationId => "20261217110918_removeDefaultId";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -24,27 +24,18 @@ partial class DatabaseContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("SquareEarth.Application.Models.PointModel", b =>
             {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
-                    .HasColumnType("TEXT");
-
                 b.Property<Guid>("ListId")
                     .HasColumnType("TEXT");
 
-                b.Property<double>("X")
-                    .HasColumnType("REAL");
+                b.Property<int>("X")
+                    .HasColumnType("INTEGER");
 
-                b.Property<double>("Y")
-                    .HasColumnType("REAL");
+                b.Property<int>("Y")
+                    .HasColumnType("INTEGER");
 
-                b.HasKey("Id");
+                b.HasKey("ListId", "X", "Y");
 
-                b.HasIndex("ListId");
-
-                b.HasIndex("X", "Y")
-                    .IsUnique();
-
-                b.ToTable("PointModel");
+                b.ToTable("PointsTable");
             });
 
         modelBuilder.Entity("SquareEarth.Application.Models.PointsListModel", b =>
@@ -55,7 +46,7 @@ partial class DatabaseContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
-                b.ToTable("PointsListModel");
+                b.ToTable("PointsListTable");
             });
 
         modelBuilder.Entity("SquareEarth.Application.Models.PointModel", b =>

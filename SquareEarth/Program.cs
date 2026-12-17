@@ -1,7 +1,11 @@
 using Microsoft.AspNetCore.Http.Timeouts;
+using Serilog;
 using SquareEarth.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Replaces the default logging providers; configured in the "Serilog" section of appsettings
+builder.Services.AddSerilog(logger => logger.ReadFrom.Configuration(builder.Configuration));
 
 // Add services to the container. 
 builder.Services.AddControllers();
