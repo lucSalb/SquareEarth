@@ -15,10 +15,11 @@ namespace SquareEarth.Infrastructure
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.Entity<PointModel>()
-                        .HasIndex(p => new { p.X, p.Y })
-                        .IsUnique(); 
+                        .HasKey(p => new { p.ListId, p.X, p.Y });
 
             base.OnModelCreating(modelBuilder);
         }
+        public DbSet<PointModel> PointsTable { get; set; }
+        public DbSet<PointsListModel> PointsListTable { get; set; }
     }
 }

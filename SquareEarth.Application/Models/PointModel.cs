@@ -6,10 +6,9 @@ using System.Text;
 namespace SquareEarth.Application.Models
 {
     public sealed class PointModel
-    {
-        public Guid Id { get; set; }
-        public double X { get; set; }
-        public double Y { get; set; }
+    { 
+        public int X { get; set; }
+        public int Y { get; set; }
 
         [ForeignKey(nameof(List))]
         public Guid ListId { get; set; }

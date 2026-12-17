@@ -9,6 +9,6 @@ namespace SquareEarth.Application.Services
     }
     public class SquareServices : ISquareServices
     {
-
+       
     }
 }

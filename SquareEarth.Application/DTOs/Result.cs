@@ -8,8 +8,8 @@ namespace SquareEarth.Application.DTOs
     {
         public bool IsSuccess => string.IsNullOrEmpty(ErrorMessage);
         public string? ErrorMessage { get; protected set; }
-        public Result Success() => new();
-        public Result Failure(string errorMessage) => new() { ErrorMessage = errorMessage };
+        public static Result Success() => new();
+        public static Result Failure(string errorMessage) => new() { ErrorMessage = errorMessage };
     }
     public class Result<T> : Result
     {
