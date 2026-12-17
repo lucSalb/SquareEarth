@@ -19,13 +19,6 @@ namespace SquareEarth.Application.Abstractions
         /// <returns></returns>
         public Task AddListsAsync(List<PointsListModel> models, CancellationToken ct = default);
         /// <summary>
-        /// Checks if a list of points is registered in the system
-        /// </summary>
-        /// <param name="listId"></param>
-        /// <param name="ct"></param>
-        /// <returns></returns>
-        public Task<bool> ExistsAsync(Guid listId, CancellationToken ct = default);
-        /// <summary>
         /// Returns a list of points based on its ID
         /// </summary>
         /// <param name="listId"></param>

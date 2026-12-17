@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using SquareEarth.Application.Abstractions;
@@ -38,7 +39,13 @@ namespace SquareEarth.Infrastructure
         {
             await using var scope = serviceProvider.CreateAsyncScope();
             var context = scope.ServiceProvider.GetRequiredService<DatabaseContext>();
-            await context.Database.MigrateAsync();
+
+            var databaseFile = new SqliteConnectionStringBuilder(context.Database.GetConnectionString()).DataSource;
+            var folder = Path.GetDirectoryName(databaseFile);
+            if (!string.IsNullOrEmpty(folder))
+                Directory.CreateDirectory(folder);
+
+            await context.Database.MigrateAsync(); 
         }
     }
 }

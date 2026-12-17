@@ -16,98 +16,39 @@ namespace SquareEarth.Application.Utils
         /// <returns></returns>
         /// <exception cref="ArgumentNullException"></exception>
         /// <exception cref="ArgumentOutOfRangeException"></exception>
-        public static DTOSquareList HuntOnList(
-                        DTOListOfPoints dto,
-                        double tolerance = 0.000001)
+        public static DTOSquareList HuntOnList(DTOListOfPoints dto, CancellationToken ct = default)
         {
             if (dto == null)
-                throw new ArgumentNullException("No list of points was provided");
+                throw new ArgumentNullException(nameof(dto));
 
-            if (tolerance <= 0 || double.IsNaN(tolerance) || double.IsInfinity(tolerance))
-                throw new ArgumentOutOfRangeException(nameof(tolerance));
-
-            var points = dto.Points;
-
-            var pointLookup = new Dictionary<(long X, long Y), DTOPoint>();
-
-            foreach (var point in points)
-            {
-                var key = (
-                    (long)Math.Round(point.X / tolerance),
-                    (long)Math.Round(point.Y / tolerance)
-                );
-
-                pointLookup.TryAdd(key, point);
-            }
-
-            var uniquePoints = pointLookup.ToList();
-
-            var foundSquares = new HashSet<string>();
+            var lookup = new Dictionary<(long X, long Y), DTOPoint>(dto.Points.Count);
+            foreach (var point in dto.Points)
+                lookup.TryAdd(((long)point.X, (long)point.Y), point);
+             
+            var points = lookup.OrderBy(p => p.Key.X).ThenBy(p => p.Key.Y).ToArray();
             var squares = new List<DTOSquare>();
 
-            for (int i = 0; i < uniquePoints.Count; i++)
+            for (int i = 0; i < points.Length; i++)
             {
-                for (int j = i + 1; j < uniquePoints.Count; j++)
+                ct.ThrowIfCancellationRequested();
+                var (a, pointA) = points[i];
+
+                for (int j = i + 1; j < points.Length; j++)
                 {
-                    var a = uniquePoints[i];
-                    var b = uniquePoints[j];
+                    var (b, pointB) = points[j];
+                    long dx = b.X - a.X;
+                    long dy = b.Y - a.Y;
+                     
+                    if (dy > 0) continue;
+                     
+                    if (!lookup.TryGetValue((a.X - dy, a.Y + dx), out var pointD)) continue;
+                    if (!lookup.TryGetValue((b.X - dy, b.Y + dx), out var pointC)) continue;
 
-                    double dx = b.Value.X - a.Value.X;
-                    double dy = b.Value.Y - a.Value.Y;
-
-                    for (int direction = -1; direction <= 1; direction += 2)
-                    {
-                        double rx = -dy * direction;
-                        double ry = dx * direction;
-
-                        var c = (
-                            (long)Math.Round((b.Value.X + rx) / tolerance),
-                            (long)Math.Round((b.Value.Y + ry) / tolerance)
-                        );
-
-                        var d = (
-                            (long)Math.Round((a.Value.X + rx) / tolerance),
-                            (long)Math.Round((a.Value.Y + ry) / tolerance)
-                        );
-
-                        if (!pointLookup.TryGetValue(c, out var pointC))
-                            continue;
-
-                        if (!pointLookup.TryGetValue(d, out var pointD))
-                            continue;
-
-                        var keys = new[]
-                        {
-                    a.Key,
-                    b.Key,
-                    c,
-                    d
-                }
-                        .OrderBy(p => p.Item1)
-                        .ThenBy(p => p.Item2);
-
-                        string squareId = string.Join("|", keys);
-
-                        if (!foundSquares.Add(squareId))
-                            continue;
-
-                        squares.Add(new DTOSquare
-                        {
-                            Point1 = a.Value,
-                            Point2 = b.Value,
-                            Point3 = pointC,
-                            Point4 = pointD
-                        });
-                    }
+                    squares.Add(new DTOSquare { Point1 = pointA, Point2 = pointB, Point3 = pointC, Point4 = pointD });
                 }
             }
 
-            return new DTOSquareList
-            {
-                ListId = dto.Id,
-                TotalSquares = squares.Count,
-                Square = squares
-            };
+            return new DTOSquareList { ListId = dto.Id, TotalSquares = squares.Count, Square = squares };
         }
     }
 }

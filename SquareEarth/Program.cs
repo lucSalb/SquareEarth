@@ -40,6 +40,7 @@ if (app.Environment.IsDevelopment())
     });
 }
 
+app.UseRequestTimeouts();
 app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();

@@ -7,13 +7,13 @@ Functional:
 As a user I can import a list of points - OK!
 As a user I can add a point to an existing list - OK!
 As a user I can delete a point from an existing list - OK!
-As a user I can retrieve the identified squares
+As a user I can retrieve the identified squares - OK!
 
 Non-functional:
 
-Include prerequisites and steps to launch in README
+Include prerequisites and steps to launch in README -OK!
 The solution code must be in a git repository - OK!
 The API should be implemented using C# with .NET (ideally the newest stable version) - OK!
 The API must have some sort of persistence layer - OK!
 After sending a request the consumer shouldn't wait more than 5 seconds for a response - OK!
-The API should have a sensible amount of unit test coverage
+The API should have a sensible amount of unit test coverage - OK!
