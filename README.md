@@ -133,7 +133,7 @@ The time grows with the square of the number of points. On my machine, the searc
 
 ## Time spent
 
-Around 7 hours of actual work.
+Around 8 hours: 6 hours for the main work, plus 2 hours for optimization, extra tests and this README.
 
 ## Use of AI
 
