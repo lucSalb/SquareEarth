@@ -6,7 +6,7 @@ namespace SquareEarth.Infrastructure.Implementations
 {
     public class PointsRepository(DatabaseContext _context) : IPointsRepository
     {
-        public async Task<PointModel?> GetByCoodinatesAsync(int x, int y, Guid listId, CancellationToken ct = default) => await _context
+        public async Task<PointModel?> GetByCoodinatesAsync(double x, double y, Guid listId, CancellationToken ct = default) => await _context
             .PointsTable
             .SingleOrDefaultAsync(p => p.X == x && p.Y == y && p.ListId == listId, ct);
         public async Task<List<PointModel>> GetByListIdAsync(Guid listId, CancellationToken ct = default) => await _context
@@ -18,7 +18,7 @@ namespace SquareEarth.Infrastructure.Implementations
             await _context.PointsTable.AddAsync(model);
             await _context.SaveChangesAsync(ct);
         }
-        public async Task<bool> DeleteAsync(int x, int y, Guid listId, CancellationToken ct = default)
+        public async Task<bool> DeleteAsync(double x, double y, Guid listId, CancellationToken ct = default)
         {
             var point = await GetByCoodinatesAsync(x, y, listId);
             if (point == null)

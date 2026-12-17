@@ -6,6 +6,6 @@ namespace SquareEarth.Application.Constants
 {
     public class ConstantStrings
     {
-        public const string GenericError = "Something went wrong while processing your request.";
+        public const string GenericError = "Something went wrong while processing your request."; 
     }
 }

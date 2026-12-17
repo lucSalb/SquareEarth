@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Http.Timeouts;
 using Serilog;
+using SquareEarth.Application.Services;
 using SquareEarth.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -21,6 +22,8 @@ builder.Services.AddRequestTimeouts(option =>
     };
 });
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddScoped<ICoordinatesServices, CoordinateServices>();
+builder.Services.AddScoped<ISquareServices, SquareServices>();
 
 var app = builder.Build();
 

@@ -10,12 +10,14 @@ namespace SquareEarth.Controllers
         [HttpGet("get-from-list/{listId:guid}")]
         public async Task<IActionResult> GetFromList(Guid listId)
         {
-            return Ok();
+            var result = await _squareServices.FindListSquares(listId); 
+            return Ok(result);
         }
         [HttpGet("get-all")]
         public async Task<IActionResult> GetAll()
         {
-            return Ok();
+            var result = await _squareServices.FindListSquares();
+            return Ok(result);
         }
     }
 }
