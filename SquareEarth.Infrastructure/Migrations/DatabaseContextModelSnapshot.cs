@@ -15,7 +15,7 @@ partial class DatabaseContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261217110918_removeDefaultId";
+    public override string LastMigrationId => "20261217154624_changeCoordinatesToDouble";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -27,11 +27,11 @@ partial class DatabaseContextModelSnapshot : ModelSnapshot
                 b.Property<Guid>("ListId")
                     .HasColumnType("TEXT");
 
-                b.Property<int>("X")
-                    .HasColumnType("INTEGER");
+                b.Property<double>("X")
+                    .HasColumnType("REAL");
 
-                b.Property<int>("Y")
-                    .HasColumnType("INTEGER");
+                b.Property<double>("Y")
+                    .HasColumnType("REAL");
 
                 b.HasKey("ListId", "X", "Y");
 

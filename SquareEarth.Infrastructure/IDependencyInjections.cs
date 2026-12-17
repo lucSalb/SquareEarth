@@ -12,18 +12,28 @@ namespace SquareEarth.Infrastructure
 {
     public static class DependencyInjections
     {
-        public static IServiceCollection AddInfrastructure(this IServiceCollection service, IConfiguration configuration)
+        /// <summary>
+        /// Register DI services of infrastructure
+        /// </summary>
+        /// <param name="service"></param>
+        /// <param name="configuration"></param>
+        /// <returns></returns>
+        /// <exception cref="InvalidOperationException"></exception>
+        public static IServiceCollection AddInfrastructure(this IServiceCollection services, IConfiguration configuration)
         {
 
             var connString = configuration.GetConnectionString("CONN_STRING") ?? throw new InvalidOperationException("Connection string not configured.");
 
-            service.AddScoped<IListOfPointsRepository, ListOfPointsRepository>();
-            service.AddScoped<IPointsRepository, PointsRepository>();
-            service.AddScoped<ICoordinatesServices, CoordinateServices>();
-            service.AddDbContext<DatabaseContext>(options => options.UseSqlite(connString));
-            return service;
+            services.AddScoped<IListOfPointsRepository, ListOfPointsRepository>();
+            services.AddScoped<IPointsRepository, PointsRepository>();
+            services.AddDbContext<DatabaseContext>(options => options.UseSqlite(connString));
+            return services;
         }
-
+        /// <summary>
+        /// Innitiates database
+        /// </summary>
+        /// <param name="serviceProvider"></param>
+        /// <returns></returns>
         public static async Task InitializeDatabaseAsync(this IServiceProvider serviceProvider)
         {
             await using var scope = serviceProvider.CreateAsyncScope();

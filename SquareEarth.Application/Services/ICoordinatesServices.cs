@@ -9,11 +9,42 @@ namespace SquareEarth.Application.Services
 {
     public interface ICoordinatesServices
     {
+        /// <summary>
+        /// Adds a point to a the list specified by listId
+        /// </summary>
+        /// <param name="listId"></param>
+        /// <param name="dto"></param>
+        /// <returns></returns>
         public Task<Result> AddPoint(Guid listId, DTOPoint dto);
+        /// <summary>
+        /// Adds a list of points to the system
+        /// </summary>
+        /// <param name="dto"></param>
+        /// <returns></returns>
         public Task<Result<Guid>> AddList(List<DTOPoint> dto);
+        /// <summary>
+        /// Adds a group of list to database
+        /// </summary>
+        /// <param name="dtos"></param>
+        /// <returns></returns>
         public Task<Result<List<Guid>>> AddLists(List<List<DTOPoint>> dtos);
+        /// <summary>
+        /// Deletes from database a specific point which bellongs to the list identified by listId
+        /// </summary>
+        /// <param name="listId"></param>
+        /// <param name="point"></param>
+        /// <returns></returns>
         public Task<Result> DeletePoint(Guid listId, DTOPoint point);
+        /// <summary>
+        /// Returns the list with id listId
+        /// </summary>
+        /// <param name="listId"></param>
+        /// <returns></returns>
         public Task<Result<DTOListOfPoints>> GetList(Guid listId);
+        /// <summary>
+        /// Returns all lists of points stored on database
+        /// </summary>
+        /// <returns></returns>
         public Task<Result<List<DTOListOfPoints>>> GetLists();
     }
     public class CoordinateServices(IPointsRepository _pointsRepository,
