@@ -6,12 +6,24 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UserSecretsId>4fac9922-e441-47fa-9015-44ca5d6e0737</UserSecretsId>
     <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
+    <!-- Makes the solution's Database folder available in the container as /data -->
+    <DockerfileRunArguments>-v "$(MSBuildProjectDirectory)/../Database:/data"</DockerfileRunArguments>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
     <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" Version="1.24.2-preview.1" />
+    <PackageReference Include="Serilog.AspNetCore" Version="11.0.1" />
     <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="11.0.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SquareEarth.Application\SquareEarth.Application.csproj" />
+    <ProjectReference Include="..\SquareEarth.Infrastructure\SquareEarth.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>
