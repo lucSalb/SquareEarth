@@ -364,3 +364,5 @@ FodyWeavers.xsd
 
 # Database file
 *.db
+*.db-shm
+*.db-wal
