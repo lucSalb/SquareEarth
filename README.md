@@ -101,6 +101,7 @@ The response contains the ID of the new list in `data`:
 | 404 | The list or the point does not exist |
 | 409 | The point is already in the list |
 | 500 | Unexpected error |
+| 504 | The request took longer than 5 seconds |
 
 ### Errors
 
@@ -127,9 +128,8 @@ The time grows with the square of the number of points. On my machine, the searc
 - Repeated points in an imported list are saved only once.
 - Lists are limited to 1,000 points, and 5 lists can be imported at once, to keep responses under 5 seconds.
 - The services return their own status, such as `NotFound` or `Conflict`, and only the API converts it to an HTTP status code. This keeps HTTP out of the application layer.
-- The endpoints that return all lists have no paging yet, so they get slower as more lists are saved. 
-
-Pagination was not suggested in the task requirements, so it was not implemented in order to avoid misstached expectations with the UI team, but it is recomended, it order to reduce computational consumption.
+- The endpoints that return all lists have no pagination, so they get slower as more lists are saved. Pagination was not part of the task requirements, so I left it out to avoid mismatched expectations with the UI team. I recommend adding it to reduce the load on the server.
+- Requests that take longer than 5 seconds are stopped and return HTTP 504.
 
 ## Time spent
 
@@ -140,7 +140,8 @@ Around 7 hours of actual work.
 I used AI to:
 
 - review the code and find problems
-- write the failure tests  
+- write the failure tests, and the controller and repository tests
+- help with the status codes and the request timeout
 - optimize the square search to make it faster
 - write this README
 
