@@ -17,6 +17,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\SquareEarth.Application\SquareEarth.Application.csproj" />
+    <ProjectReference Include="..\SquareEarth.Infrastructure\SquareEarth.Infrastructure.csproj" />
+    <ProjectReference Include="..\SquareEarth\SquareEarth.csproj" />
   </ItemGroup>
 
   <ItemGroup>

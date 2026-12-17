@@ -1,5 +1,6 @@
 ﻿using Moq;
 using System.Diagnostics;
+using SquareEarth.Application.Constants;
 using SquareEarth.Application.DTOs;
 using SquareEarth.Application.Models;
 using SquareEarth.Application.Services;
@@ -8,19 +9,19 @@ using Microsoft.Extensions.Logging.Abstractions;
 
 namespace SquareEarth.Tests.SquareEarth.Application.Tests
 {
-    public class SquareServicesTests
+    public class SquareServicesSuccessTests
     {
         private readonly Mock<IListOfPointsRepository> _listOfPointsRepositoryMock = new();
         private readonly SquareServices squareServices;
 
-        public SquareServicesTests()
+        public SquareServicesSuccessTests()
         {
             squareServices = new SquareServices(
                 _listOfPointsRepositoryMock.Object,
                 NullLogger<SquareServices>.Instance
             );
         }
-        // Success cases
+
         [Fact]
         public async Task FindListSquares_ValidList_ReturnsSuccess()
         {
@@ -47,8 +48,10 @@ namespace SquareEarth.Tests.SquareEarth.Application.Tests
             stopwatch.Stop();
             //Assert
             Assert.True(result.IsSuccess);
+            Assert.Equal(StatusType.Success, result.StatusCode);
             Assert.IsType<DTOSquareList>(result.Data);
             Assert.True(stopwatch.Elapsed < TimeSpan.FromSeconds(4), $"Result obtained in {stopwatch.Elapsed.TotalMilliseconds:F2}ms.");
+            Assert.Equal(1, result.Data.TotalSquares);
             _listOfPointsRepositoryMock.Verify(l => l.GetListOfPointsAsync(listId), Times.Once);
         }
         [Fact]
@@ -100,7 +103,10 @@ namespace SquareEarth.Tests.SquareEarth.Application.Tests
             stopwatch.Stop();
             //Assert
             Assert.True(result.IsSuccess);
+            Assert.Equal(StatusType.Success, result.StatusCode);
             Assert.IsType<List<DTOSquareList>>(result.Data);
+            Assert.Equal(2, result.Data.Count);
+            Assert.All(result.Data, list => Assert.Equal(1, list.TotalSquares));
             Assert.True(stopwatch.Elapsed < TimeSpan.FromSeconds(15), $"Result obtained in {stopwatch.Elapsed.TotalMilliseconds:F2}ms.");
             _listOfPointsRepositoryMock.Verify(l => l.GetAllListsOfPointsAsync(), Times.Once);
         }

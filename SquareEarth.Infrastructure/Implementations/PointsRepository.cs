@@ -20,7 +20,7 @@ namespace SquareEarth.Infrastructure.Implementations
         }
         public async Task<bool> DeleteAsync(double x, double y, Guid listId, CancellationToken ct = default)
         {
-            var point = await GetByCoodinatesAsync(x, y, listId);
+            var point = await GetByCoodinatesAsync(x, y, listId, ct);
             if (point == null)
                 return false;
 

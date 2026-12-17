@@ -15,10 +15,7 @@ namespace SquareEarth.Infrastructure.Implementations
         {
             await _context.PointsListTable.AddRangeAsync(models);
             await _context.SaveChangesAsync(ct);
-        }
-        public async Task<bool> ExistsAsync(Guid listId, CancellationToken ct = default) => await _context
-            .PointsListTable
-            .AnyAsync(l => l.Id == listId, ct);
+        } 
         public async Task<PointsListModel?> GetListOfPointsAsync(Guid listId, CancellationToken ct = default) => await _context
             .PointsListTable
             .Include(l => l.ListPoints)
